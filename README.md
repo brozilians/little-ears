@@ -2,7 +2,7 @@
 A small browser-based musical listening room. It plays isolated educational pitches, major/natural-minor scale degrees and diatonic triads.
 
 ## Run locally
-Serve the `dist/` directory with a static HTTP server. No build, backend, credentials, microphone or third-party requests are needed. Node 20+ can run `npm test` from the repository root.
+Run `bash prepare.sh` to assemble the static app and restore its licensed audio assets. Serve the `dist/` directory with a static HTTP server. No build, backend, credentials, microphone or third-party requests are needed. Node 20+ can run `npm test` from the repository root.
 
 ## GitHub Pages
 The deployed app consists entirely of files inside `dist/`; all asset URLs are relative so the application also works beneath a project subpath. To publish from a GitHub repository, use Actions to upload `dist/` as the Pages artifact, or place its contents in the selected Pages branch/folder. Install via the home-screen menu or Install app button. Select Download for offline to cache every app file and audio sample (~16 MB); wait for Offline ready. Manual phone lock or leaving the page still pauses audio. Browser storage may be reclaimed.
@@ -21,4 +21,4 @@ The steady-pitch mode uses 151 measured and accepted anchors. Run `tools/pitch_a
 - Keep screen on while playing (Screen Wake Lock API; on by default, releases when paused, stopped, finished or hidden). If unsupported or denied, the player remains usable and shows the reason. Manual screen lock and backgrounding still pause audio; no background audio promise.
 
 ## Release
-Run `python3 tools/build-sw.py` after assets change; then `npm test`. The release ZIP contains the complete static app and source tests.
+Run `bash prepare.sh` after source or audio assets change; then `npm test`. The repository contains the app source and test suite; audio-bank.zip contains the audio assets, tuning audit and corresponding licence notices. The GitHub Pages workflow unpacks them, regenerates the service worker, runs tests and deploys dist/.
